@@ -17,7 +17,7 @@ public abstract class Product {
 
     public Product(String articul, String name, double price, int quantity, double minStock, double weight, double volume, boolean fragile) {
 
-        if (articul == null || articul.isEmpty()) {
+        if (articul == null || articul.isBlank()) {
             //Чоэтотакое, это вызов исключения которые прерывает выполнение текущего кода и сообщает об ошибочной ситуации при передаче неправильных параметров
             throw new IllegalArgumentException("Артикул не может быть пустым");
         }
@@ -58,7 +58,13 @@ public abstract class Product {
         return DEFAULT_MAX_TEMPERATURE;
     }
 
+    public double stockValue() {
+        return price * quantity;
+    }
 
+    public boolean isBelowMinStock() {
+        return quantity < minStock;
+    }
 
     public static int getTotalCreated() {
         return totalCreated;

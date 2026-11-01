@@ -2,7 +2,7 @@ package org.example;
 
 public class PerishableProduct extends Product {
     private static final double COLD_RATE = 0.30;
-    private static final double MAX_TEMPERATURE = 6;
+    private static final double MAX_TEMPERATURE = 6.0;
     private final int lifeDays;
 
     public PerishableProduct(String articul, String name, double price, int quantity, int minStock, double weight, double volume, int lifeDays) {

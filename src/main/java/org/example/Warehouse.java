@@ -1,21 +1,31 @@
 package org.example;
 
 import java.util.Arrays;
+import java.util.List;
 
 public class Warehouse {
-    private Product[] products;
+    private final Product[] products;
     private int count;
+    private final List<StorageRule> rules;
 
-    public Warehouse(int capacity) {
-        products = new Product[capacity];
-        count = 0;
+    public Warehouse(int capacity, List<StorageRule> rules) {
+        this.products = new Product[capacity];
+        this.count = 0;
+        this.rules = List.copyOf(rules);
     }
 
-    public void addProduct(Product p) {
+    public String addProduct(Product p) {
         if (count >= products.length) {
             throw new IllegalStateException("Склад переполнен");
         }
-        products[count++] = p;
+
+        for (StorageRule r : rules) {
+            if (r.canStore(p)) {
+                products[count++] = p;
+                return r.name();
+            }
+        }
+        throw new IllegalStateException("Нет подходящего места хранения для товара " + p.getArticul());
     }
 
     public Product findByArticul(String articul) {
@@ -27,16 +37,52 @@ public class Warehouse {
         return null;
     }
 
-    //обнуляет склад, убирает ссылки из массива и ставит count = 0; Это надо, чтобы показать, что закрытие склада не уничтожает карточки товара
-    public void close() {
-        Arrays.fill(products, 0, count, null);
+    public boolean shipProduct(String articul, int amount) {
+        Product p = findByArticul(articul);
+        if (p != null) {
+            p.ship(amount);
+            return true;
+        }
+        return false;
     }
 
-    //ИНКАПСУЛЯЦИЯ ЭТАЧЕ - это принцип ооп который ограничивает доступ к внутренним состояниям объектам и защищает его данные с учетои правил предметной области
-    // Поч  копия???
+    public Product[] lowStock() {
+        Product[] result = new Product[count];
+        int found = 0;
+        for (int i = 0; i < count; i++) {
+            if (products[i].isBelowMinStock()) {
+                result[found++] = products[i];
+            }
+        }
+        return Arrays.copyOf(result, found);
+    }
+
+    public double totalValue() {
+        double sum = 0;
+        for (int i = 0; i < count; i++) {
+            sum += products[i].stockValue();
+        }
+        return sum;
+    }
+
+    public double totalStorageCost(int days) {
+        double sum = 0;
+        for (int i = 0; i < count; i++) {
+            sum += products[i].storageCost(days);
+        }
+        return sum;
+    }
+
+    public void close() {
+        Arrays.fill(products, 0, count, null);
+        count = 0;
+    }
+
     public Product[] getProducts() {
         return Arrays.copyOf(products, count);
     }
 
-    //тоже инкапсуляция
+    public int size() {
+        return count;
+    }
 }
