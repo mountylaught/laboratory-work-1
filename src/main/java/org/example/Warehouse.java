@@ -21,13 +21,22 @@ public class Warehouse {
     public Product findByArticul(String articul) {
         for (int i = 0; i < count; i++) {
             if (products[i].getArticul().equals(articul)) {
-                return products[i]; // нашли
+                return products[i];
             }
         }
         return null;
     }
 
+    //обнуляет склад, убирает ссылки из массива и ставит count = 0; Это надо, чтобы показать, что закрытие склада не уничтожает карточки товара
+    public void close() {
+        Arrays.fill(products, 0, count, null);
+    }
+
+    //ИНКАПСУЛЯЦИЯ ЭТАЧЕ - это принцип ооп который ограничивает доступ к внутренним состояниям объектам и защищает его данные с учетои правил предметной области
+    // Поч  копия???
     public Product[] getProducts() {
         return Arrays.copyOf(products, count);
     }
+
+    //тоже инкапсуляция
 }

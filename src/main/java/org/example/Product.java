@@ -2,19 +2,21 @@ package org.example;
 
 public class Product {
 
+    // где виден default, он виден всем в данном пакете (группа связанных классов)
     public static final double VAT = 0.22;
     private static int totalCreated = 0;
 
     private final String articul;
-    private String name;
+    private String name; // Поч с большой буквы??? потому что это ссылочный тип данных (тоесть класс)
     private double price;
     private int quantity;
     private double minStock;
     private Dimensions dimensions;
 
-    public Product(String articul, String name, double price, int quantity, double minStock, Dimensions dimensions) {
+    public Product(String articul, String name, double price, int quantity, double minStock, double weight, double volume, boolean fragile) {
 
         if (articul == null || articul.isEmpty()) {
+            //Чоэтотакое, это вызов исключения которые прерывает выполнение текущего кода и сообщает об ошибочной ситуации при передаче неправильных параметров
             throw new IllegalArgumentException("Артикул не может быть пустым");
         }
         if (price <= 0) {
@@ -23,16 +25,13 @@ public class Product {
         if (quantity < 0) {
             throw new IllegalArgumentException("Количество не может быть отрицательным");
         }
-        if (dimensions == null) {
-            throw new IllegalArgumentException("Габариты не могут быть null");
-        }
 
         this.articul = articul;
         this.name = name;
         this.price = price;
         this.quantity = quantity;
         this.minStock = minStock;
-        this.dimensions = dimensions;
+        this.dimensions = new Dimensions(weight, volume, fragile);
 
         totalCreated++;
     }
