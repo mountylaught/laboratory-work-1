@@ -1,7 +1,7 @@
 package org.example;
 
 //хрупкость с платой за упаковку
-public class FragileHandling implements Fragility{
+public class FragileHandling implements Fragility   {
     private final double fee;
 
     public FragileHandling(double fee) {

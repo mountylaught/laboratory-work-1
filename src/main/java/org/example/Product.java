@@ -1,5 +1,6 @@
 package org.example;
 
+// А зачем он асбтрактный?
 public abstract class Product {
 
     // где виден default, он виден всем в данном пакете (группа связанных классов)
@@ -9,16 +10,23 @@ public abstract class Product {
     private static int totalCreated = 0;
 
     private final String articul;
-    private String name; // Поч с большой буквы??? потому что это ссылочный тип данных (тоесть класс)
+    private String name; // Поч с большой буквы??? Потому что это ссылочный тип данных (класс)
     private double price;
     private int quantity;
     private double minStock;
     private Dimensions dimensions;
 
+    // Как работают абстрактные классы, объекты, поля и методы
+    //абстрактный класс - это шаблон для наследников
+    //если класс содержит хотя бы один абстрактный метод, то этот класс абстрактный
+    //создать объект нельзя, но есть исключения: через анонимный класс, через наследника
+    //методы обязаны быть переопределены в наследниках
+    //полей типо нет
+    //анонимный класс- без имени и объявляется на в одном месте на лету, когда нужна одноразовая реализация интерфейса или абстрактного класса
     public Product(String articul, String name, double price, int quantity, double minStock, double weight, double volume, boolean fragile) {
 
         if (articul == null || articul.isBlank()) {
-            //Чоэтотакое, это вызов исключения которые прерывает выполнение текущего кода и сообщает об ошибочной ситуации при передаче неправильных параметров
+            //Что это такое, это вызов исключения которые прерывает выполнение текущего кода и сообщает об ошибочной ситуации при передаче неправильных параметров
             throw new IllegalArgumentException("Артикул не может быть пустым");
         }
         if (price <= 0) {
