@@ -93,4 +93,13 @@ class ProductInvariantsTest {
         assertEquals(122.0, product.priceWithTax(), 1e-9);   // 100 × (1 + 0.22), посчитано вручную
     }
 
+    @Test
+    void отгрузка_всего_остатка_разрешена() {
+        Product product = product("a-1", 100, 5);
+
+        product.ship(5);
+
+        assertEquals(0, product.getQuantity());
+    }
+
 }
