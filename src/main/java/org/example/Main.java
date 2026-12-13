@@ -1,71 +1,160 @@
 package org.example;
 
+import java.time.LocalDate;
 import java.util.List;
 
 public class Main {
+
     public static void main(String[] args) {
-        // --- сборка программы: единственное место, где называются конкретные классы ---
-        List<StorageRule> rules = List.of(new SafeRule(50_000), new ShelfRule(), new FridgeRule(4));
-        Warehouse warehouse = new Warehouse(10, rules);
 
-        Product milk = new PerishableProduct("ml-001", "Молоко", 80, 100, 20, 1.0, 1.0, 7);
-        Product vase = new FragileProduct("vs-001", "Ваза", 3000, 5, 1, 2.0, 10.0, 150);
-        Product rice = new BulkProduct("rc-001", "Рис", 90, 200, 50, 1.5);
-        Product watch = new FragileProduct("wt-001", "Часы", 120_000, 2, 1, 0.1, 0.2, 500);
-        // --- конец сборки ---
+        System.out.println("========== ЛР4: ПОРОЖДАЮЩИЕ ПАТТЕРНЫ ==========");
 
-        System.out.println("== Размещение (задание 3) ==");
-        for (Product p : new Product[]{milk, vase, rice, watch}) {
-            System.out.println(p.getName() + " -> " + warehouse.addProduct(p));
-        }
+        // 1. DEPENDENCY INJECTION вместо Singleton
+        System.out.println("\n1. PRICE CATALOG + DEPENDENCY INJECTION");
 
-        System.out.println("== Стоимость хранения за 30 суток (задание 2) ==");
-        for (Product p : warehouse.getProducts()) {
-            System.out.println(p.getName() + ": " + p.storageCost(30));
-        }
-        System.out.println("Итого: " + warehouse.totalStorageCost(30));
+        InMemoryPriceCatalog catalog = new InMemoryPriceCatalog();
+        catalog.put("ml-001", 80.0);
+        catalog.put("vs-001", 3000.0);
 
-        System.out.println("== Инварианты ЛР1 ==");
-        System.out.println("Всего товаров создано: " + Product.getTotalCreated());
-        try {
-            new FragileProduct(" ", "Чашка", 100, 1, 0, 0.3, 0.5, 20);
-        } catch (IllegalArgumentException e) {
-            System.out.println("Отбито: " + e.getMessage());
-        }
-        try {
-            new BulkProduct("rc-002", "Гречка", -5, 10, 0, 1.0);
-        } catch (IllegalArgumentException e) {
-            System.out.println("Отбито: " + e.getMessage());
-        }
-        try {
-            new PerishableProduct("ml-002", "Кефир", 70, 10, 0, 1.0, 1.0, 0);
-        } catch (IllegalArgumentException e) {
-            System.out.println("Отбито: " + e.getMessage());
-        }
-        try {
-            rice.ship(500);
-        } catch (IllegalStateException e) {
-            System.out.println("Отбито: " + e.getMessage());
-        }
-        System.out.println("Риса осталось: " + rice.getQuantity());
+        PriceService priceService = new PriceService(catalog);
 
-        System.out.println("== Операции склада ==");
-        System.out.println("Стоимость товаров на складе: " + warehouse.totalValue());
-        System.out.println("Ниже минимального остатка: " + warehouse.lowStock().length);
-        warehouse.shipProduct("ml-001", 85);
-        System.out.println("Ниже минимального остатка после отгрузки: " + warehouse.lowStock()[0].getName());
+        System.out.println("Молоко с НДС: " + priceService.priceWithVat("ml-001"));
+        System.out.println("Ваза с НДС: " + priceService.priceWithVat("vs-001"));
 
-        System.out.println("== Агрегация: закрытие склада (задание 1) ==");
-        warehouse.close();
-        System.out.println("Товаров на складе: " + warehouse.size());
-        System.out.println("Карточка жива: " + milk.getName() + ", осталось " + milk.getQuantity());
 
-        System.out.println("== Композиция вместо наследования (задание 4) ==");
-        ComposedProduct a = new ComposedProduct("cp-1", "Хрупкий скоропортящийся весовой", 100, 10, 2.0,
-                new FragileHandling(5), new Perishable(3), new ByKilogram());
-        ComposedProduct b = new ComposedProduct("cp-2", "Обычный", 100, 10, 2.0,
-                new StandardHandling(), new NonPerishable(), new ByUnit());
-        System.out.println(a.storageCost(10));
-        System.out.println(b.storageCost(10));
+        // 2. FACTORY
+        System.out.println("\n2. FACTORY");
+
+        DefaultProductFactory factory = new DefaultProductFactory();
+
+        factory.register("perishable", spec ->
+                new PerishableProduct(
+                        spec.articul(), spec.name(), spec.price(),
+                        spec.quantity(), spec.minStock(), spec.weight(),
+                        spec.volume(), (int) spec.extra()
+                )
+        );
+
+        factory.register("fragile", spec ->
+                new FragileProduct(
+                        spec.articul(), spec.name(), spec.price(),
+                        spec.quantity(), spec.minStock(), spec.weight(),
+                        spec.volume(), spec.extra()
+                )
+        );
+
+        factory.register("bulk", spec ->
+                new BulkProduct(
+                        spec.articul(), spec.name(), spec.price(),
+                        spec.quantity(), spec.minStock(), spec.volume()
+                )
+        );
+
+        factory.register("frozen", spec ->
+                new FrozenProduct(
+                        spec.articul(), spec.name(), spec.price(),
+                        spec.quantity(), spec.minStock(), spec.weight(),
+                        spec.volume()
+                )
+        );
+
+        Product milk = factory.create(
+                "perishable",
+                new ProductSpec("ml-001", "Молоко", 80, 100, 20, 1.0, 1.0, 7)
+        );
+
+        Product vase = factory.create(
+                "fragile",
+                new ProductSpec("vs-001", "Ваза", 3000, 5, 1, 2.0, 10.0, 150)
+        );
+
+        Product rice = factory.create(
+                "bulk",
+                new ProductSpec("rc-001", "Рис", 90, 200, 50, 1.0, 1.5, 0)
+        );
+
+        Product frozenFish = factory.create(
+                "frozen",
+                new ProductSpec("fs-001", "Рыба замороженная", 450, 30, 5, 1.0, 2.0, 0)
+        );
+
+        System.out.println(milk);
+        System.out.println(vase);
+        System.out.println(rice);
+        System.out.println(frozenFish);
+
+
+        // 3. BUILDER
+        System.out.println("\n3. BUILDER");
+
+        IncomingInvoice invoice = new IncomingInvoice.Builder()
+                .supplier("ООО Поставщик")
+                .addItem(vase, 5)
+                .addItem(rice, 20)
+                .date(LocalDate.now())
+                .paymentTerms("Оплата в течение 10 дней")
+                .discountPercent(10)
+                .build();
+
+        System.out.println("Поставщик: " + invoice.getSupplier());
+        System.out.println("Позиций в накладной: " + invoice.getItems().size());
+        System.out.println("Сумма со скидкой: " + invoice.totalPrice());
+
+
+        // 4. PROTOTYPE
+        System.out.println("\n4. PROTOTYPE");
+
+        TypicalSupplyTemplate template = new TypicalSupplyTemplate(
+                "ООО Поставщик",
+                List.of(
+                        new InvoiceItem("vs-001", "Ваза", 5, 3000),
+                        new InvoiceItem("rc-001", "Рис", 10, 90)
+                ),
+                LocalDate.now(),
+                "Предоплата",
+                5
+        );
+
+        TypicalSupplyTemplate copiedTemplate =
+                template.copyWithQuantities(List.of(15, 30));
+
+        System.out.println("Количество ваз в образце: "
+                + template.getItems().get(0).quantity());
+
+        System.out.println("Количество ваз в копии: "
+                + copiedTemplate.getItems().get(0).quantity());
+
+
+        // 5. OBJECT POOL
+        System.out.println("\n5. OBJECT POOL");
+
+        MovementReportPool pool = new MovementReportPool();
+
+        MovementReport report = pool.acquire();
+
+        report.fill("ml-001", "Молоко", "Отгрузка", 10);
+
+        System.out.println("Отчёт: "
+                + report.getProductName()
+                + ", операция: " + report.getOperation()
+                + ", количество: " + report.getQuantity());
+
+        pool.release(report);
+
+        System.out.println("Количество свободных отчётов в пуле: "
+                + pool.getAvailableCount());
+
+        MovementReport reusedReport = pool.acquire();
+
+        System.out.println("Повторно получен тот же объект: "
+                + (report == reusedReport));
+
+        System.out.println("Данные после очистки: "
+                + reusedReport.getProductName());
+
+        pool.release(reusedReport);
+
+
+        System.out.println("\n========== ДЕМОНСТРАЦИЯ ЗАВЕРШЕНА ==========");
     }
 }
