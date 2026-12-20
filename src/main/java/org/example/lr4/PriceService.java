@@ -1,6 +1,6 @@
 package org.example.lr4;
 
-import org.example.lr2.Product;
+import org.example.lr123.Product;
 
 public class PriceService {
 

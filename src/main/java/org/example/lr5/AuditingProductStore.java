@@ -1,6 +1,6 @@
 package org.example.lr5;
 
-import org.example.lr2.Product;
+import org.example.lr123.Product;
 
 import java.util.List;
 

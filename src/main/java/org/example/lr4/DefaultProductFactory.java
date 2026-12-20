@@ -1,13 +1,13 @@
 
 package org.example.lr4;
 
-import org.example.lr2.FrozenProduct;
+import org.example.lr123.FrozenProduct;
 
-import org.example.lr2.BulkProduct;
-import org.example.lr2.FragileProduct;
-import org.example.lr2.PerishableProduct;
-import org.example.lr2.Product;
-import org.example.lr2.Perishable;
+import org.example.lr123.BulkProduct;
+import org.example.lr123.FragileProduct;
+import org.example.lr123.PerishableProduct;
+import org.example.lr123.Product;
+import org.example.lr123.Perishable;
 
 import java.util.HashMap;
 import java.util.Map;

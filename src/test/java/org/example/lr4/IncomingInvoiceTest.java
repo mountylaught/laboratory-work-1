@@ -1,8 +1,8 @@
 
 package org.example.lr4;
 
-import org.example.lr2.FragileProduct;
-import org.example.lr2.Product;
+import org.example.lr123.FragileProduct;
+import org.example.lr123.Product;
 
 import org.junit.jupiter.api.Test;
 

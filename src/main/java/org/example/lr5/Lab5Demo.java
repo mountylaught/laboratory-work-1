@@ -2,7 +2,7 @@ package org.example.lr5;
 
 import java.util.ArrayList;
 import java.util.List;
-import org.example.lr2.BulkProduct;
+import org.example.lr123.BulkProduct;
 
 public class Lab5Demo {
     public static void main(String[] args) {
