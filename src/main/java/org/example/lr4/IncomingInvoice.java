@@ -1,7 +1,7 @@
 
 package org.example.lr4;
 
-import org.example.lr1.Product;
+import org.example.lr2.Product;
 
 import java.time.LocalDate;
 import java.util.ArrayList;

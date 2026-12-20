@@ -1,9 +1,9 @@
 package org.example.lr3;
 
-import org.example.lr1.BulkProduct;
-import org.example.lr1.FragileProduct;
-import org.example.lr1.PerishableProduct;
-import org.example.lr1.Product;
+import org.example.lr2.BulkProduct;
+import org.example.lr2.FragileProduct;
+import org.example.lr2.PerishableProduct;
+import org.example.lr2.Product;
 
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.assertEquals;

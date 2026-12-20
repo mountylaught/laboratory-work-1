@@ -1,6 +1,6 @@
-package org.example.lr4;
+package org.example.lr2;
 
-import org.example.lr1.Product;
+import org.example.lr2.Product;
 
 public class FrozenProduct extends Product {
     private static final double MAX_TEMPERATURE = -18.0;

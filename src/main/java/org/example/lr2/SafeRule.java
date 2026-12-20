@@ -1,6 +1,6 @@
 package org.example.lr2;
 
-import org.example.lr1.Product;
+import org.example.lr2.Product;
 
 public class SafeRule implements StorageRule{
     private static final double ROOM_TEMPERATURE = 20.0;

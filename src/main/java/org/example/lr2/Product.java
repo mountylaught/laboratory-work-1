@@ -1,4 +1,6 @@
-package org.example.lr1;
+package org.example.lr2;
+
+import org.example.lr1.Dimensions;
 
 // А зачем он асбтрактный?
 public abstract class Product {

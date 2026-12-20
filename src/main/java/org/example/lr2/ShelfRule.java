@@ -1,6 +1,6 @@
 package org.example.lr2;
 
-import org.example.lr1.Product;
+import org.example.lr2.Product;
 
 public class ShelfRule implements StorageRule{
     private static final double TEMPERATURE = 20.0;

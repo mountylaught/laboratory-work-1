@@ -1,4 +1,6 @@
-package org.example.lr1;
+package org.example.lr2;
+
+import org.example.lr2.Product;
 
 public class BulkProduct extends Product{
     private static final double WEIGHING_RATE = 0.1;

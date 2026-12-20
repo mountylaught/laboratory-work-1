@@ -1,12 +1,12 @@
 package org.example;
 
-import org.example.lr1.BulkProduct;
-import org.example.lr1.FragileProduct;
-import org.example.lr1.PerishableProduct;
-import org.example.lr1.Product;
+import org.example.lr2.BulkProduct;
+import org.example.lr2.FragileProduct;
+import org.example.lr2.PerishableProduct;
+import org.example.lr2.Product;
 import org.example.lr2.Perishable;
 import org.example.lr4.DefaultProductFactory;
-import org.example.lr4.FrozenProduct;
+import org.example.lr2.FrozenProduct;
 import org.example.lr4.IncomingInvoice;
 import org.example.lr4.InMemoryPriceCatalog;
 import org.example.lr4.InvoiceItem;

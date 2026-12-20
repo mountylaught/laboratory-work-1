@@ -1,5 +1,7 @@
 package org.example.lr1;
 
+import org.example.lr2.Product;
+
 import org.example.lr2.StorageRule;
 
 import java.util.Arrays;

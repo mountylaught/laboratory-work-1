@@ -1,6 +1,6 @@
 package org.example.lr3;
 
-import org.example.lr1.Product;
+import org.example.lr2.Product;
 
 import org.junit.jupiter.api.Test;
 

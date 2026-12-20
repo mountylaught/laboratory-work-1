@@ -1,6 +1,6 @@
 package org.example.lr2;
 
-import org.example.lr1.Product;
+import org.example.lr2.Product;
 
 public interface StorageRule {
     String name();
