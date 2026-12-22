@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 import org.example.lr123.BulkProduct;
 
+//демонстрационная программа, в которой мы показываем работу всех пяти заданий лабораторной работы
 public class Lab5Demo {
     public static void main(String[] args) {
         PriceSource prices = new SupplierPriceSourceAdapter(() -> "A;Чай;12,50;2");

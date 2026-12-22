@@ -2,6 +2,8 @@ package org.example.lr5;
 
 import org.example.lr123.Product;
 
+//отвечает за повтор операций при временных ошибках
+//он пытается выполнить операцию до трёх раз. Если возникает TemporaryStoreException, делает следующую попытку
 public class RetryingProductStore implements ProductStore {
     private final ProductStore inner;
 

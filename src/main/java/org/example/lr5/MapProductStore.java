@@ -5,6 +5,7 @@ import org.example.lr123.Product;
 import java.util.HashMap;
 import java.util.Map;
 
+//это основное хранилище товаров
 public class MapProductStore implements ProductStore {
     private final Map<String, Product> products = new HashMap<>();
 

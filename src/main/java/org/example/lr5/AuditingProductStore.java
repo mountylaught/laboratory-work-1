@@ -4,6 +4,7 @@ import org.example.lr123.Product;
 
 import java.util.List;
 
+//отвечает за журналирование
 public class AuditingProductStore implements ProductStore {
     private final ProductStore inner;
     private final List<String> log;

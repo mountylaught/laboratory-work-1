@@ -1,5 +1,6 @@
 package org.example.lr5;
 
+//хранит данные одного товара
 public record PriceEntry(String articul, String name, double price, double weight) {
     public PriceEntry {
         if (articul == null || articul.isBlank() || name == null || name.isBlank()

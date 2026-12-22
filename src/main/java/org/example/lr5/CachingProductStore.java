@@ -5,6 +5,12 @@ import org.example.lr123.Product;
 import java.util.HashMap;
 import java.util.Map;
 
+//отвечает за кеширование
+//1. Сначала проверяет, есть ли товар в кеше.
+//2. Если есть — сразу возвращает его.
+//3. Если нет — обращается к внутреннему хранилищу.
+//4. Если товар найден — сохраняет его в кеше.
+//при сохранении товара удаляет старую запись из кеша, чтобы не возвращать устаревшие данные
 public class CachingProductStore implements ProductStore {
     private final ProductStore inner;
     private final Map<String, Product> cache = new HashMap<>();
